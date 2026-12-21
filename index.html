@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NorthGrid Technologies — Human Development &amp; Digital Innovation</title>
+  <meta name="description" content="Founded in 2026, NorthGrid Technologies builds purposeful software for human development, societal progress, and structured collaboration." />
+  <style>
+    :root {
+      --bg: #0b0e13;
+      --surface: #131820;
+      --surface-alt: #181f2a;
+      --border: #263040;
+      --text: #f3f5f8;
+      --muted: #9aa5b4;
+      --accent: #e11d48;
+      --accent-hover: #be123c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(11, 14, 19, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      min-height: 68px; gap: 16px; flex-wrap: wrap;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      color: var(--text); text-decoration: none; font-weight: 700;
+    }
+    .brand span { color: var(--muted); font-weight: 500; }
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 18px; border-radius: 6px; font-size: 0.92rem; font-weight: 600;
+      text-decoration: none; border: 1px solid transparent; cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-outline { background: transparent; color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { background: var(--surface); border-color: var(--muted); }
+
+    .hero {
+      padding: 76px 0 64px;
+      border-bottom: 1px solid var(--border);
+      background-image:
+        linear-gradient(to right, rgba(38, 48, 64, 0.2) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(38, 48, 64, 0.2) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .pill {
+      display: inline-block; padding: 5px 12px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--muted); font-size: 0.8rem; margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      line-height: 1.15; letter-spacing: -0.03em; max-width: 780px; margin-bottom: 16px;
+    }
+    .hero p { color: var(--muted); max-width: 680px; font-size: 1.05rem; margin-bottom: 28px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    section { padding: 68px 0; border-bottom: 1px solid var(--border); }
+    .label {
+      color: var(--accent); font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px;
+    }
+    h2 { font-size: 1.75rem; letter-spacing: -0.02em; margin-bottom: 12px; }
+    .lead { color: var(--muted); max-width: 680px; margin-bottom: 32px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 22px;
+    }
+    .card h3 { font-size: 1.08rem; margin-bottom: 8px; }
+    .card p, .card li { color: var(--muted); font-size: 0.94rem; }
+    .card ul { padding-left: 18px; margin-top: 8px; }
+
+    .link-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .link-tile {
+      display: flex; flex-direction: column; gap: 4px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 8px; padding: 16px; text-decoration: none; color: var(--text);
+    }
+    .link-tile:hover { border-color: var(--accent); }
+    .link-tile small { color: var(--muted); font-size: 0.8rem; }
+
+    .leader-role { color: var(--accent); font-size: 0.84rem; font-weight: 600; margin-bottom: 6px; }
+
+    footer {
+      padding: 30px 0; color: var(--muted); font-size: 0.88rem;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    }
+    footer a { color: var(--text); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <img src="logo-circle.png" alt="NG emblem" width="30" height="30" style="border-radius:6px;object-fit:cover;" onerror="this.style.display='none'" />
+        <div>NorthGrid <span>Technologies</span></div>
+      </a>
+      <nav class="nav-links">
+        <a href="#purpose">Purpose</a>
+        <a href="#vision">Vision &amp; Qualities</a>
+        <a href="#studio">Studio Work</a>
+        <a href="#leadership">Leadership</a>
+        <a href="#connect">Links &amp; Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div class="container">
+        <div class="pill">Founded 2026 · Human-Centered Software Studio</div>
+        <h1>Technology built for human development, clarity, and lasting societal value.</h1>
+        <p>
+          NorthGrid Technologies is a software development studio founded in 2026 to create dependable digital tools, structured guidance systems, and collaborative infrastructure that uplift learners, communities, and institutions.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#connect">Collaborate &amp; Contact</a>
+          <a class="btn btn-outline" href="#purpose">Read Our Purpose</a>
+        </div>
+      </div>
+    </div>
+
+    <section id="purpose">
+      <div class="container">
+        <div class="label">Why We Exist</div>
+        <h2>Clarifying Our Purpose</h2>
+        <p class="lead">
+          Rather than chasing short-lived trends, NorthGrid Technologies focuses on foundational digital infrastructure that helps people make informed decisions, access opportunity, and grow with dignity.
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Human Development</h3>
+            <p>Designing digital experiences that support self-direction, skill growth, mentorship, and practical readiness across life stages.</p>
+          </div>
+          <div class="card">
+            <h3>Societal Progress</h3>
+            <p>Closing information and access gaps for schools, communities, and public-minded initiatives through dependable software.</p>
+          </div>
+          <div class="card">
+            <h3>Responsible Innovation</h3>
+            <p>Pairing modern engineering with privacy respect, clear communication, and long-term maintainability.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="vision">
+      <div class="container">
+        <div class="label">Intentions &amp; Standards</div>
+        <h2>Vision, Intentions &amp; Core Qualities</h2>
+        <p class="lead">
+          Every product, partnership, and release from NorthGrid Technologies is measured against clear intentions and operating qualities.
+        </p>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Vision &amp; Good Intentions</h3>
+            <ul>
+              <li>Build software that empowers individuals instead of overwhelming them.</li>
+              <li>Serve emerging regions and everyday devices with fast, low-friction web tools.</li>
+              <li>Grow open, ethical partnerships with educators, builders, and institutions.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Brand Qualities</h3>
+            <ul>
+              <li><strong>Clarity:</strong> Simple interfaces and transparent workflows.</li>
+              <li><strong>Integrity:</strong> Honest boundaries, privacy care, and accountability.</li>
+              <li><strong>Adaptability:</strong> Modular systems that evolve as societal needs change.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="studio">
+      <div class="container">
+        <div class="label">Studio Scope</div>
+        <h2>What Our Brand Studio Builds</h2>
+        <p class="lead">
+          As an evolving studio, our work spans multiple initiatives—kept broad and modular so new tools and community programs can be published without rewriting the brand story.
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Guidance &amp; Access Systems</h3>
+            <p>Digital platforms that structure mentorship, transition support, and informed pathways.</p>
+          </div>
+          <div class="card">
+            <h3>Institutional &amp; Web Tools</h3>
+            <p>Browser-native utilities, portals, and lightweight applications built for speed and reliability.</p>
+          </div>
+          <div class="card">
+            <h3>Collaborative Initiatives</h3>
+            <p>Co-created pilots, research-backed workflows, and community-facing digital resources.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="leadership">
+      <div class="container">
+        <div class="label">Founders</div>
+        <h2>Leadership</h2>
+        <div class="grid-2">
+          <div class="card">
+            <div class="leader-role">CEO &amp; Founder · LP&amp;UI/UX D. · FSWD</div>
+            <h3>Abdulhamid Muhammad Kime</h3>
+            <p>Leads product vision, user experience design, full-stack web development, and external partnerships.</p>
+          </div>
+          <div class="card">
+            <div class="leader-role">Co-Founder · CTO · FSWD</div>
+            <h3>Al-Ameen Adamu Aliyu</h3>
+            <p>Leads technical architecture, engineering standards, and full-stack system delivery.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="connect" style="border-bottom:none;">
+      <div class="container">
+        <div class="label">Direct Channels &amp; Updates</div>
+        <h2>Links, Collaboration &amp; Contact</h2>
+        <p class="lead">
+          Tap any link below to email our desk, message us for updates or collaboration, or open our connected web pages.
+        </p>
+        <div class="link-list">
+          <a class="link-tile" id="emailLink" href="mailto:northgrid.tech.info@proton.me?subject=NorthGrid%20Technologies%20Collaboration%20%26%20Updates">
+            <strong>Official Email</strong>
+            <small>northgrid.tech.info@proton.me</small>
+          </a>
+          <a class="link-tile" id="whatsappLink" href="https://wa.me/2347083949275" target="_blank" rel="noopener">
+            <strong>WhatsApp Desk</strong>
+            <small>+234 708 394 9275</small>
+          </a>
+          <a class="link-tile" id="telegramLink" href="https://t.me/+2347083949275" target="_blank" rel="noopener">
+            <strong>Telegram Desk</strong>
+            <small>+234 708 394 9275</small>
+          </a>
+          <a class="link-tile" id="facebookLink" href="#connect" data-pending-facebook="true">
+            <strong>Facebook Page</strong>
+            <small id="facebookLabel">Add your Facebook Page URL in SITE_CONFIG</small>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="container">
+    <footer>
+      <div>NorthGrid Technologies · Founded 2026</div>
+      <div>
+        <a href="mailto:northgrid.tech.info@proton.me">Email</a> ·
+        <a href="https://wa.me/2347083949275" target="_blank" rel="noopener">WhatsApp</a> ·
+        <a href="https://t.me/+2347083949275" target="_blank" rel="noopener">Telegram</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Update this object whenever you add new pages or your Facebook Page URL
+    const SITE_CONFIG = {
+      email: "northgrid.tech.info@proton.me",
+      whatsappUrl: "https://wa.me/2347083949275",
+      telegramUrl: "https://t.me/+2347083949275",
+      facebookUrl: "", // Paste full https://facebook.com/... URL once created
+      extraPages: [
+        // Example: { title: "Updates & Releases", url: "https://example.com/updates" }
+      ]
+    };
+
+    const emailEl = document.getElementById("emailLink");
+    if (emailEl && SITE_CONFIG.email) {
+      emailEl.href = `mailto:${SITE_CONFIG.email}?subject=NorthGrid%20Technologies%20Collaboration%20%26%20Updates`;
+    }
+
+    const fbEl = document.getElementById("facebookLink");
+    const fbLabel = document.getElementById("facebookLabel");
+    if (fbEl && SITE_CONFIG.facebookUrl) {
+      fbEl.href = SITE_CONFIG.facebookUrl;
+      fbEl.target = "_blank";
+      fbEl.rel = "noopener";
+      fbEl.removeAttribute("data-pending-facebook");
+      if (fbLabel) fbLabel.textContent = "Visit official Facebook page";
+    } else if (fbEl) {
+      fbEl.addEventListener("click", (e) => {
+        e.preventDefault();
+        alert("Paste your Facebook Page URL into SITE_CONFIG.facebookUrl in index.html to activate this link.");
+      });
+    }
+
+    if (Array.isArray(SITE_CONFIG.extraPages) && SITE_CONFIG.extraPages.length > 0) {
+      const list = document.querySelector(".link-list");
+      SITE_CONFIG.extraPages.forEach((page) => {
+        const a = document.createElement("a");
+        a.className = "link-tile";
+        a.href = page.url;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.innerHTML = `<strong>${page.title}</strong><small>Open connected page</small>`;
+        list.appendChild(a);
+      });
+    }
+  </script>
+</body>
+</html>
